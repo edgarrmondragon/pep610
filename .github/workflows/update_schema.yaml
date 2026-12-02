@@ -24,7 +24,7 @@ jobs:
       - name: Update schema
         run: |
           curl -o tests/fixtures/direct_url.schema.json https://packaging.python.org/en/latest/specifications/schemas/direct-url.schema.json
-      - uses: actions/create-github-app-token@v3.3.0
+      - uses: actions/create-github-app-token@v3.4.0
         id: generate-token
         with:
           client-id: ${{ vars.APP_ID }}
