@@ -45,7 +45,7 @@ docs = [
   "sphinx-copybutton>=0.5.2",
   "sphinx-design>=0.7",
 ]
-lint = [ "ruff>=0.17" ]
+lint = [ "ruff>=0.17.8" ]
 testing = [
   "coverage[toml]>=7.17",
   "hypothesis-jsonschema>=0.23.2",
@@ -133,9 +133,9 @@ per-file-ignores."docs/conf.py" = [
 ]
 per-file-ignores."tests/**/*" = [
   "assert",
-  "docstring-missing-returns",
   "magic-value-comparison",
-  "missing-return-type-undocumented-public-function",
+  "missing-docstring-returns-section",
+  "missing-return-annotation-for-public-function",
   "relative-imports",
   "undocumented-public-module",
   "undocumented-public-package",
@@ -285,7 +285,7 @@ commands = [
     "check",
     "src/pep610",
     "tests",
-    { replace = "if", condition = "env.GITHUB_ACTIONS == 'true'", then = [ "--output-format=github" ], else = [], extend = true }
+    { replace = "if", condition = "env.GITHUB_ACTIONS == 'true'", then = [ "--output-format=github" ], else = [], extend = true },
   ],
   [
     "pyrefly",
@@ -293,14 +293,14 @@ commands = [
     "check",
     "src/pep610",
     "tests",
-    { replace = "if", condition = "env.GITHUB_ACTIONS == 'true'", then = [ "--output-format=github" ], else = [], extend = true }
+    { replace = "if", condition = "env.GITHUB_ACTIONS == 'true'", then = [ "--output-format=github" ], else = [], extend = true },
   ],
   [
     "pyrefly",
     "check",
     "src/pep610",
     "tests",
-    { replace = "if", condition = "env.GITHUB_ACTIONS == 'true'", then = [ "--output-format=github" ], else = [], extend = true }
+    { replace = "if", condition = "env.GITHUB_ACTIONS == 'true'", then = [ "--output-format=github" ], else = [], extend = true },
   ],
 ]
 [tool.tox.env_run_base]

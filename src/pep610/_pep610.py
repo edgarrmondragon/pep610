@@ -5,10 +5,11 @@ import json
 from collections.abc import Mapping
 from dataclasses import dataclass
 from importlib.metadata import distribution
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, NamedTuple, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, NamedTuple, TypeVar, cast
 
 if TYPE_CHECKING:
     from importlib.metadata import Distribution, PathDistribution
+    from pathlib import Path
     from typing import Self
 
     from pep610._types import (
@@ -484,4 +485,6 @@ def write_to_distribution(dist: PathDistribution, data: DirectUrlDict | DirectUr
         The number of bytes written.
     """
     to_write = json.dumps(data, sort_keys=True) if isinstance(data, Mapping) else data.to_json()
-    return dist._path.joinpath(DIRECT_URL_METADATA_NAME).write_text(to_write)  # mypy: ignore[attr-defined,no-any-return]  # ty:ignore[missing-attribute]  # ruff: ignore[private-member-access] # pyrefly: ignore[missing-attribute]
+
+    path = cast("Path", dist._path)  # ruff: ignore[private-member-access]
+    return path.joinpath(DIRECT_URL_METADATA_NAME).write_text(to_write)

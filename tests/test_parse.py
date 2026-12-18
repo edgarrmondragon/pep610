@@ -468,11 +468,11 @@ def test_is_editable(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     data: DirectUrlDict,
-    expected: bool,  # ruff:ignore[boolean-type-hint-positional-argument]
+    expected: bool,  # ruff:ignore[boolean-annotated-positional-parameter]
 ) -> None:
     """Test the is_editable function."""
 
-    def _get_dist(distribution_name: str) -> Distribution:  # ruff:ignore[unused-function-argument]
+    def _get_dist(distribution_name: str) -> Distribution:  # ruff:ignore[unused-function-parameter]
         dist = Distribution.at(tmp_path)
         _ = pep610.write_to_distribution(dist, data)
         return dist
