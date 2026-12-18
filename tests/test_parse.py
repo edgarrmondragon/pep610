@@ -308,7 +308,7 @@ def test_archive_no_valid_algorithms(tmp_path: Path) -> None:
 
 def test_unknown_url_type(tmp_path: Path) -> None:
     """Test that an unknown URL type is read back as None."""
-    data: DirectUrlDict = {  # type: ignore[typeddict-unknown-key]
+    data: DirectUrlDict = {  # mypy: ignore[typeddict-unknown-key]
         "url": "unknown:///home/user/project",
         "unknown_info": {},  # pyrefly: ignore[bad-typed-dict-key]  # ty:ignore[unknown-typed-dict-constructor-key]
     }
@@ -351,7 +351,7 @@ def test_unknown_url_type(tmp_path: Path) -> None:
 def test_parse_invalid(data: object, match: str) -> None:
     """Test that malformed data raises a validation error."""
     with pytest.raises(pep610.DirectUrlValidationError, match=match):
-        _ = pep610.parse(data)  # type: ignore[arg-type]  # ty:ignore[invalid-argument-type]  # pyrefly: ignore[bad-argument-type]
+        _ = pep610.parse(data)  # mypy: ignore[arg-type]  # ty:ignore[invalid-argument-type]  # pyrefly: ignore[bad-argument-type]
 
 
 def test_invalid_json(tmp_path: Path) -> None:
