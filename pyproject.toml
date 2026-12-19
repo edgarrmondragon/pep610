@@ -4,7 +4,7 @@ requires = [ "hatchling" ]
 
 [project]
 name = "pep610"
-version = "v26.1.dev0"
+version = "26.1.dev0"
 description = "PEP 610 Direct URL data parser"
 readme = "README.md"
 keywords = [ "packaging", "pep", "pep610" ]
@@ -235,11 +235,13 @@ commands = [
     "xml",
   ],
 ]
+labels = [ "test" ]
 depends = [ "3.*" ]
 [tool.tox.env.docs]
 description = "build the documentation"
 dependency_groups = [ "docs" ]
 commands = [ [ "sphinx-build", "-W", "-b", "html", "docs", "docs/_build" ] ]
+label = [ "docs" ]
 [tool.tox.env.doctest]
 description = "run doctests"
 dependency_groups = [ "testing" ]
@@ -252,6 +254,7 @@ commands = [
     ], extend = true },
   ],
 ]
+labels = [ "docs" ]
 [tool.tox.env.lint]
 description = "run linters"
 skip_install = true
@@ -275,6 +278,7 @@ commands = [
     ], extend = true },
   ],
 ]
+labels = [ "lint" ]
 [tool.tox.env.typing]
 description = "type checks"
 dependency_groups = [ "testing", "typing" ]
@@ -303,6 +307,7 @@ commands = [
     { replace = "if", condition = "env.GITHUB_ACTIONS == 'true'", then = [ "--output-format=github" ], else = [], extend = true },
   ],
 ]
+labels = [ "lint" ]
 [tool.tox.env_run_base]
 runner = "uv-venv-runner"
 description = "run tests on Python {py_dot_ver}"
@@ -318,6 +323,7 @@ commands = [
     ], extend = true },
   ],
 ]
+labels = [ "test" ]
 [tool.tox.env_run_base.set_env]
 COVERAGE_CORE = "sysmon"
 # https://github.com/PyO3/pyo3/pull/3821
